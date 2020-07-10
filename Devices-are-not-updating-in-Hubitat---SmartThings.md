@@ -22,6 +22,26 @@ Enable the Event interface on the poolController to push updates to the hub.
 `1|poolController  | info: Init http interface: SmartThings/Hubitat`
 
 ## Check the Logs on the Pool Controller side:
+1. Stop the Pool Controller
+2. Edit config.json
+3. Change the logging level to "silly" or similar...
+```
+    "app": {
+      "enabled": true,
+      "level": "silly",
+      "captureForReplay": false
+    }
+```
+4. Restart the Pool Controller and review the logs
+5. You should see log messages showing events going to your hub like these:
+```
+3|poolCont | verbose: Sending [temps] request to SmartThings/Hubitat: {"headers":{"CONTENT-TYPE":"application/json","X-EVENT-TYPE":"temps"},"host":"192.168.2.128","port":39500,"method":"NOTIFY","path":"/notify"}
+3|poolCont | verbose: Sending [temps] request to SmartThings/Hubitat: {"headers":{"CONTENT-TYPE":"application/json","X-EVENT-TYPE":"temps"},"host":"192.168.2.106","port":39501,"method":"NOTIFY","path":"/notify"}
+3|poolCont | verbose: Sending [temps] request to SmartThings/Hubitat: {"headers":{"CONTENT-TYPE":"application/json","X-EVENT-TYPE":"temps"},"host":"192.168.2.170","port":39501,"method":"NOTIFY","path":"/notify"}
+3|poolCont | verbose: Sending [controller] request to SmartThings/Hubitat: {"headers":{"CONTENT-TYPE":"application/json","X-EVENT-TYPE":"controller"},"host":"192.168.2.128","port":39500,"method":"NOTIFY","path":"/notify"}
+3|poolCont | verbose: Sending [controller] request to SmartThings/Hubitat: {"headers":{"CONTENT-TYPE":"application/json","X-EVENT-TYPE":"controller"},"host":"192.168.2.106","port":39501,"method":"NOTIFY","path":"/notify"}
+3|poolCont | verbose: Sending [controller] request to SmartThings/Hubitat: {"headers":{"CONTENT-TYPE":"application/json","X-EVENT-TYPE":"controller"},"host":"192.168.2.170","port":39501,"method":"NOTIFY","path":"/notify"}
+```
 
 ## Check the Logs on the Pool Controller device in Hubitat:
 
