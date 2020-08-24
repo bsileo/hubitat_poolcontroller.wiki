@@ -48,7 +48,10 @@ Enable the Event interface on the poolController to push updates to the hub.
 1. Open the Hubitat page for the Pool Controller device. 
 2. Change the IDE Logging level to Debug or Trace
 3. Review the output in the logs to look for 
-
+```
+Got ON request from ....
+Got OFF request from ...
+```
 
 # Check the Logs on the Pool Controller device in SmartThings:
 3. Review the logs to look for output like:
