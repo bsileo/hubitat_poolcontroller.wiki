@@ -7,3 +7,4 @@ To check this:
 3. Click the entry for "Pool Controller"
 4. Check that each Feature and Circuit has an entry for componentOn and componentOff in the event Subscriptions.
 
+![SmartThings Sample](https://raw.githubusercontent.com/bsileo/hubitat_poolcontroller/master/images/ST-SmartApps-Subscriptions-ScreenShot.png)
